@@ -1,0 +1,366 @@
+{
+  "benchmarks": {
+    "questions": [
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT ROUND(SUM(valor_liquido), 2) AS receita_liquida FROM main.bricksstore_dev.fato_vendas WHERE status = 'FATURADO' AND data_venda BETWEEN DATE'2026-02-01' AND DATE'2026-04-30'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000014",
+        "question": [
+          "Qual foi a receita líquida do primeiro trimestre fiscal de 2026?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT canal, ROUND(SUM(valor_liquido), 2) AS receita_liquida FROM main.bricksstore_dev.fato_vendas WHERE status = 'FATURADO' AND data_venda BETWEEN DATE'2026-02-01' AND DATE'2027-01-31' GROUP BY canal"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000013",
+        "question": [
+          "Qual a receita líquida por canal no ano fiscal 2026?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT ROUND(SUM(valor_liquido), 2) AS receita_liquida FROM main.bricksstore_dev.fato_vendas WHERE status = 'FATURADO' AND data_venda BETWEEN DATE'2025-02-01' AND DATE'2026-01-31'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000012",
+        "question": [
+          "Qual foi a receita líquida do ano fiscal 2025?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT l.nome_loja, ROUND(SUM(v.valor_liquido), 2) AS receita_liquida FROM main.bricksstore_dev.fato_vendas v JOIN main.bricksstore_dev.dim_loja l ON v.id_loja = l.id_loja WHERE v.status = 'FATURADO' AND YEAR(v.data_venda) = 2026 GROUP BY l.nome_loja ORDER BY receita_liquida DESC LIMIT 5"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000011",
+        "question": [
+          "Quais as 5 lojas com maior receita líquida em 2026?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT ROUND(SUM(valor_liquido), 2) AS receita_liquida FROM main.bricksstore_dev.fato_vendas WHERE status = 'FATURADO' AND data_venda BETWEEN DATE'2026-09-01' AND DATE'2026-09-30'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000010",
+        "question": [
+          "Qual foi a receita líquida de setembro de 2026?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT COUNT(*) AS produtos FROM main.bricksstore_dev.dim_produto WHERE preco_lista > 400"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "5000000000000000000000000000000f",
+        "question": [
+          "Quantos produtos têm preço de lista acima de 400 reais?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT formato, COUNT(*) AS lojas FROM main.bricksstore_dev.dim_loja WHERE regiao = 'Nordeste' GROUP BY formato"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "5000000000000000000000000000000e",
+        "question": [
+          "Quantas lojas de cada formato existem na região Nordeste?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT motivo, COUNT(*) AS devolucoes FROM main.bricksstore_dev.fato_devolucoes GROUP BY motivo ORDER BY devolucoes DESC LIMIT 1"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "5000000000000000000000000000000d",
+        "question": [
+          "Qual o motivo de devolução mais frequente?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT COUNT(*) AS clientes FROM main.bricksstore_dev.dim_cliente WHERE YEAR(data_cadastro) = 2025"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "5000000000000000000000000000000c",
+        "question": [
+          "Quantos clientes se cadastraram em 2025?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT COUNT(*) AS lojas FROM main.bricksstore_dev.dim_loja WHERE cidade = 'São Paulo'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "5000000000000000000000000000000b",
+        "question": [
+          "Quantas lojas existem na cidade de São Paulo?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT COUNT(*) AS itens_cancelados FROM main.bricksstore_dev.fato_vendas WHERE status = 'CANCELADO' AND data_venda BETWEEN DATE'2026-09-01' AND DATE'2026-09-30'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "5000000000000000000000000000000a",
+        "question": [
+          "Quantos itens de venda foram cancelados em setembro de 2026?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT ROUND(SUM(valor_devolvido), 2) AS valor_devolvido FROM main.bricksstore_dev.fato_devolucoes WHERE data_devolucao BETWEEN DATE'2026-10-01' AND DATE'2026-10-31'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000009",
+        "question": [
+          "Qual o valor total devolvido em outubro de 2026?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT motivo, COUNT(*) AS devolucoes FROM main.bricksstore_dev.fato_devolucoes WHERE YEAR(data_devolucao) = 2026 GROUP BY motivo"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000008",
+        "question": [
+          "Quantas devoluções aconteceram por motivo em 2026?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT nome_loja, data_abertura FROM main.bricksstore_dev.dim_loja ORDER BY data_abertura DESC LIMIT 1"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000007",
+        "question": [
+          "Qual foi a loja inaugurada mais recentemente?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT ROUND(AVG(preco_lista), 2) AS preco_medio FROM main.bricksstore_dev.dim_produto WHERE categoria = 'Calçados'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000006",
+        "question": [
+          "Qual o preço de lista médio dos produtos de Calçados?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT categoria, COUNT(*) AS produtos FROM main.bricksstore_dev.dim_produto GROUP BY categoria"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000005",
+        "question": [
+          "Quantos produtos existem em cada categoria?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT uf, COUNT(*) AS clientes FROM main.bricksstore_dev.dim_cliente GROUP BY uf"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000004",
+        "question": [
+          "Quantos clientes temos em cada UF?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT COUNT(*) AS clientes FROM main.bricksstore_dev.dim_cliente WHERE segmento = 'Bricks Club Ouro'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000003",
+        "question": [
+          "Quantos clientes estão no segmento Bricks Club Ouro?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT COUNT(*) AS lojas FROM main.bricksstore_dev.dim_loja WHERE formato = 'Outlet'"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000002",
+        "question": [
+          "Quantas lojas são do formato Outlet?"
+        ]
+      },
+      {
+        "answer": [
+          {
+            "content": [
+              "SELECT regiao, COUNT(*) AS lojas FROM main.bricksstore_dev.dim_loja GROUP BY regiao"
+            ],
+            "format": "SQL"
+          }
+        ],
+        "id": "50000000000000000000000000000001",
+        "question": [
+          "Quantas lojas a BricksStore tem por região?"
+        ]
+      }
+    ]
+  },
+  "config": {
+    "sample_questions": [
+      {
+        "id": "10000000000000000000000000000001",
+        "question": [
+          "Quantas lojas temos por região?"
+        ]
+      },
+      {
+        "id": "10000000000000000000000000000002",
+        "question": [
+          "Qual o motivo de devolução mais frequente?"
+        ]
+      },
+      {
+        "id": "10000000000000000000000000000003",
+        "question": [
+          "Quais as 5 lojas com maior receita líquida em 2026?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "main.bricksstore_dev.dim_cliente"
+      },
+      {
+        "identifier": "main.bricksstore_dev.dim_loja"
+      },
+      {
+        "identifier": "main.bricksstore_dev.dim_produto"
+      },
+      {
+        "identifier": "main.bricksstore_dev.fato_devolucoes"
+      },
+      {
+        "identifier": "main.bricksstore_dev.fato_vendas"
+      }
+    ]
+  },
+  "instructions": {
+    "example_question_sqls": [
+      {
+        "id": "40000000000000000000000000000001",
+        "question": [
+          "Quantas lojas temos por formato?"
+        ],
+        "sql": [
+          "SELECT formato, COUNT(*) AS lojas\n",
+          "FROM main.bricksstore_dev.dim_loja\n",
+          "GROUP BY formato"
+        ]
+      },
+      {
+        "id": "40000000000000000000000000000002",
+        "question": [
+          "Qual o valor devolvido por motivo em 2026?"
+        ],
+        "sql": [
+          "SELECT motivo, ROUND(SUM(valor_devolvido), 2) AS valor_devolvido\n",
+          "FROM main.bricksstore_dev.fato_devolucoes\n",
+          "WHERE YEAR(data_devolucao) = 2026\n",
+          "GROUP BY motivo"
+        ]
+      }
+    ],
+    "text_instructions": [
+      {
+        "content": [
+          "Você é o analista de vendas da BricksStore, varejista de moda, calçados, casa e beleza com lojas em todo o Brasil.\n",
+          "Valores estão em reais (R$). Arredonde valores monetários para 2 casas decimais.\n",
+          "Cada linha de fato_vendas é um item de venda; use dim_loja, dim_produto e dim_cliente para descrever lojas, produtos e clientes.\n",
+          "Devoluções ficam em fato_devolucoes e se ligam a fato_vendas por id_venda.\n"
+        ],
+        "id": "20000000000000000000000000000001"
+      }
+    ]
+  },
+  "version": 2
+}

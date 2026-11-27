@@ -1,0 +1,56 @@
+# Esteira de CI/CD de um Genie Agent: dev -> homologação -> produção.
+# O app da esteira copia esta pasta para cada agente promovido, troca o nome do bundle e roda
+# generate / deploy com o service principal. Também dá para rodar à mão (ver README).
+bundle:
+  name: esteira-genie-agente
+
+include:
+  - resources/*.yml
+
+variables:
+  titulo:
+    default: "BricksStore · Vendas e Devoluções"
+  descricao:
+    default: "Agente de vendas, lojas, produtos, clientes e devoluções da BricksStore."
+  catalogo:
+    default: main
+  schema_dados:
+    description: Schema das tabelas do agente neste ambiente
+  pasta_genie:
+    description: Pasta do workspace onde o Genie Agent fica neste ambiente
+  warehouse_id:
+    default: <warehouse-id>
+  sufixo_titulo:
+    default: ""
+  schema_esteira:
+    default: bricksstore_esteira
+  curadora_email:
+    default: curadora@bricksstore.example
+  techlead_email:
+    default: techlead@bricksstore.example
+
+# Na demonstração os três alvos apontam para o mesmo workspace; num ambiente real cada alvo teria
+# o host do seu workspace. O que muda por alvo: schema dos dados, pasta e título do agente.
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://<seu-workspace>.cloud.databricks.com
+    variables:
+      schema_dados: bricksstore_dev
+      pasta_genie: /Workspace/Shared/bricksstore-genie/dev
+      sufixo_titulo: " [dev]"
+  hml:
+    workspace:
+      host: https://<seu-workspace>.cloud.databricks.com
+    variables:
+      schema_dados: bricksstore_hml
+      pasta_genie: /Workspace/Shared/bricksstore-genie/hml
+      sufixo_titulo: " [homologação]"
+  prd:
+    workspace:
+      host: https://<seu-workspace>.cloud.databricks.com
+    variables:
+      schema_dados: bricksstore_prd
+      pasta_genie: /Workspace/Shared/bricksstore-genie/prd
+      sufixo_titulo: ""

@@ -1,0 +1,96 @@
+# Jobs da esteira. Cada um só existe no alvo em que faz sentido.
+targets:
+  hml:
+    resources:
+      jobs:
+        gate_homologacao:
+          name: "Esteira Genie · Gate de homologação · ${var.titulo}"
+          description: "Checa os requisitos do Genie Agent em homologação e roda os benchmarks (mínimo de 90%)."
+          email_notifications:
+            on_failure: [ "${var.curadora_email}" ]
+            on_success: [ "${var.techlead_email}" ]
+          parameters:
+            - { name: promocao_id, default: "manual" }
+            - { name: limiar, default: "0.9" }
+          tasks:
+            - task_key: requisitos_e_benchmark
+              spark_python_task:
+                python_file: ../jobs/gate_homologacao.py
+                parameters:
+                  - "--space-id=${resources.genie_spaces.agente.id}"
+                  - "--promocao-id={{job.parameters.promocao_id}}"
+                  - "--limiar={{job.parameters.limiar}}"
+                  - "--catalogo=${var.catalogo}"
+                  - "--schema-dados=${var.schema_dados}"
+                  - "--schema-esteira=${var.schema_esteira}"
+                  - "--ambiente=${bundle.target}"
+              environment_key: padrao
+          environments:
+            - environment_key: padrao
+              spec:
+                environment_version: "4"
+          permissions:
+            - user_name: ${var.curadora_email}
+              level: CAN_MANAGE
+
+  prd:
+    resources:
+      jobs:
+        certificar_producao:
+          name: "Esteira Genie · Certificação em produção · ${var.titulo}"
+          description: "Confere o agente publicado em produção (benchmark de fumaça) e registra a certificação."
+          email_notifications:
+            on_success: [ "${var.curadora_email}", "${var.techlead_email}" ]
+            on_failure: [ "${var.curadora_email}", "${var.techlead_email}" ]
+          parameters:
+            - { name: promocao_id, default: "manual" }
+            - { name: aprovador, default: "" }
+            - { name: limiar, default: "0.9" }
+          tasks:
+            - task_key: certificar
+              spark_python_task:
+                python_file: ../jobs/certificar_producao.py
+                parameters:
+                  - "--space-id=${resources.genie_spaces.agente.id}"
+                  - "--promocao-id={{job.parameters.promocao_id}}"
+                  - "--aprovador={{job.parameters.aprovador}}"
+                  - "--limiar={{job.parameters.limiar}}"
+                  - "--catalogo=${var.catalogo}"
+                  - "--schema-dados=${var.schema_dados}"
+                  - "--schema-esteira=${var.schema_esteira}"
+                  - "--ambiente=${bundle.target}"
+              environment_key: padrao
+          environments:
+            - environment_key: padrao
+              spec:
+                environment_version: "4"
+          permissions:
+            - user_name: ${var.curadora_email}
+              level: CAN_MANAGE
+
+        genieops_monitoramento:
+          name: "GenieOps · Monitoramento em produção · ${var.titulo}"
+          description: "Etapas Coletar e Avaliar do GenieOps: conversas em traces do MLflow e juízes automáticos."
+          schedule:
+            quartz_cron_expression: "0 0 6 * * ?"
+            timezone_id: America/Sao_Paulo
+            pause_status: PAUSED
+          tasks:
+            - task_key: coletar_e_avaliar
+              spark_python_task:
+                python_file: ../jobs/genieops_monitoramento.py
+                parameters:
+                  - "--space-id=${resources.genie_spaces.agente.id}"
+                  - "--catalogo=${var.catalogo}"
+                  - "--schema-esteira=${var.schema_esteira}"
+                  - "--experimento=/Shared/bricksstore-genie/genieops-monitoramento"
+              environment_key: mlflow
+          environments:
+            - environment_key: mlflow
+              spec:
+                environment_version: "4"
+                dependencies:
+                  - "mlflow[databricks]>=3.1"
+          permissions:
+            - user_name: ${var.curadora_email}
+              level: CAN_MANAGE

@@ -1,0 +1,15 @@
+# Recurso do Genie Agent promovido pela esteira.
+# A definição (src/agente.geniespace.json) vem do agente de dev com:
+#   databricks bundle generate genie-space --existing-id <id do agente de dev> --key agente
+# e o passo preparar_alvo.py grava em build/<alvo>/ a cópia com as tabelas no schema do alvo.
+resources:
+  genie_spaces:
+    agente:
+      title: "${var.titulo}${var.sufixo_titulo}"
+      description: ${var.descricao}
+      warehouse_id: ${var.warehouse_id}
+      file_path: ../build/${bundle.target}/agente.geniespace.json
+      parent_path: ${var.pasta_genie}
+      permissions:
+        - user_name: ${var.curadora_email}
+          level: CAN_MANAGE

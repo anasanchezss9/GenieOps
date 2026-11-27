@@ -1,0 +1,38 @@
+# Bundle do app da esteira. Antes do deploy, rode ./preparar_deploy.sh para copiar o bundle da
+# esteira (../bundle) para pipeline_bundle/, que o app usa como modelo em cada promoção.
+bundle:
+  name: esteira-genie-app
+
+sync:
+  include:
+    - pipeline_bundle/**
+  exclude:
+    - "**/__pycache__/**"
+
+variables:
+  warehouse_id:
+    default: <warehouse-id>
+
+resources:
+  apps:
+    esteira_genie:
+      name: esteira-genie-agents
+      description: "Esteira de CI/CD de Genie Agents (Databricks Asset Bundles + GenieOps): dev, homologação e produção."
+      source_code_path: .
+      user_api_scopes:
+        - dashboards.genie
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: llm
+          serving_endpoint:
+            name: databricks-claude-opus-4-6
+            permission: CAN_QUERY
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://<seu-workspace>.cloud.databricks.com

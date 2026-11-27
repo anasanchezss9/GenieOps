@@ -1,0 +1,29 @@
+command:
+  - python
+  - -m
+  - server.app
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: ESTEIRA_LLM
+    valueFrom: llm
+  - name: ESTEIRA_CATALOGO
+    value: main
+  - name: ESTEIRA_SCHEMA
+    value: bricksstore_esteira
+  - name: ESTEIRA_PASTA_DEV
+    value: bricksstore-genie/dev
+  - name: ESTEIRA_LIMIAR
+    value: "0.9"
+  - name: ESTEIRA_APP_URL
+    value: https://<url-do-app>
+  # Papéis da demonstração (a mesma pessoa faz os dois papéis no vídeo)
+  - name: ESTEIRA_CURADORA_EMAIL
+    value: curadora@bricksstore.example
+  - name: ESTEIRA_CURADORA_NOME
+    value: Ana Sanchez
+  - name: ESTEIRA_TECHLEAD_EMAIL
+    value: techlead@bricksstore.example
+  - name: ESTEIRA_TECHLEAD_NOME
+    value: Rafael Moura

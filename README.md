@@ -1,3 +1,5 @@
+> Versão em português e esteira de CI/CD de Genie Agents: [README.pt-BR.md](README.pt-BR.md)
+
 ## GenieOps: End-to-End Demo to Production
 
 ![](./genieOps.png)
